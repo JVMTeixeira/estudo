@@ -11,20 +11,20 @@ Lista* criar_lista(){
     }
 }
 
-int inserir_elemento_inicio(Lista *li, Cliente coisa){
+int inserir_elemento_inicio(Lista *li, Cliente cliente){
     if(li == NULL)
     return 0;
     Elemento *no_novo = (Elemento*) malloc(sizeof(Elemento));
     if(no_novo == NULL)
     return 0;
-    no_novo->coisa = coisa;
+    no_novo->coisa = cliente;
     no_novo->prox = *li;
     *li = no_novo;
     return 1;
 }
 
 
-int inserir_elemento_final(Lista* li, Cliente coisa){
+int inserir_elemento_final(Lista* li, Cliente cliente){
     if(li == NULL)
     return 0;
 
@@ -32,7 +32,7 @@ int inserir_elemento_final(Lista* li, Cliente coisa){
     if(no_novo == NULL)
     return 0;
 
-    no_novo->coisa = coisa;
+    no_novo->coisa = cliente;
     no_novo->prox = NULL;
 
     if(*li == NULL){

@@ -27,8 +27,8 @@ void limpar_buffer();
 
 Lista* criar_lista();
 
-int inserir_elemento_inicio(Lista *li, Cliente coisa);
-int inserir_elemento_final(Lista* li, Cliente coisa);
+int inserir_elemento_inicio(Lista *li, Cliente cliente);
+int inserir_elemento_final(Lista* li, Cliente cliente);
 
 int remover_elemento_inicio(Lista *li);
 int remover_elemento_final(Lista *li);
