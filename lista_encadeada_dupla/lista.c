@@ -18,17 +18,16 @@ int inserir_elemento_inicio(Lista *li, Cliente cliente,int *num_elementos){
     if(no_novo == NULL)
     return 0;
 
-    if(*li != NULL){
-        Elemento *aux = *li;
-        aux = aux->prox;
-        aux->ante = no_novo;
-    }
-
     no_novo->cliente = cliente;
     no_novo->prox = *li;
     no_novo->ante = NULL;
+
     no_novo->num_insersao = *num_elementos + 1;
     *num_elementos++;
+
+    if(*li != NULL){
+        (*li)->ante = no_novo;
+    }
 
     *li = no_novo;
 
@@ -46,6 +45,7 @@ int inserir_elemento_final(Lista* li, Cliente cliente, int *num_elementos){
 
     no_novo->cliente = cliente;
     no_novo->prox = NULL;
+    
     no_novo->num_insersao = *num_elementos + 1;
     *num_elementos++;
 
